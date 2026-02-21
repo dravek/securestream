@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureStream - Local File Encryption</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>SecureStream</h1>
+        <p class="subtitle">Secure, local-first file encryption for large files.</p>
+
+        <div class="tabs">
+            <button id="encryptTab" class="tab-btn active">Encrypt</button>
+            <button id="decryptTab" class="tab-btn">Decrypt</button>
+        </div>
+
+        <div id="encryptPanel" class="panel">
+            <div id="dropZone" class="drop-zone">
+                <p>Drag & drop a file here or <span class="browse">browse</span></p>
+                <input type="file" id="fileInput" hidden>
+                <div id="fileInfo" class="file-info hidden">
+                    <span id="fileName"></span>
+                    <span id="fileSize"></span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter strong password">
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password">
+            </div>
+
+            <button id="encryptBtn" class="primary-btn">Encrypt & Save</button>
+        </div>
+
+        <div id="decryptPanel" class="panel hidden">
+            <div id="dropZoneDecrypt" class="drop-zone">
+                <p>Drag & drop .enc file here or <span class="browse">browse</span></p>
+                <input type="file" id="fileInputDecrypt" accept=".enc" hidden>
+                <div id="fileInfoDecrypt" class="file-info hidden">
+                    <span id="fileNameDecrypt"></span>
+                    <span id="fileSizeDecrypt"></span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="passwordDecrypt">Password</label>
+                <input type="password" id="passwordDecrypt" placeholder="Enter password">
+            </div>
+
+            <button id="decryptBtn" class="primary-btn">Decrypt & Save</button>
+        </div>
+
+        <div id="progressContainer" class="progress-container hidden">
+            <div class="progress-header">
+                <span id="statusText">Processing...</span>
+                <span id="percentText">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressBarFill" class="progress-fill"></div>
+            </div>
+            <div class="progress-footer">
+                <span id="speedText">0 MB/s</span>
+                <span id="etaText">ETA: --:--</span>
+            </div>
+            <button id="cancelBtn" class="secondary-btn">Cancel</button>
+        </div>
+
+        <div id="testContainer">
+            <button id="runTestBtn" class="secondary-btn">Run Self-Test (20MB)</button>
+            <div id="testResult"></div>
+        </div>
+
+        <div id="errorLog" class="error-log hidden"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
